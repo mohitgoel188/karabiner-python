@@ -5,6 +5,7 @@ from src.engine import create_hyper_sublayers
 from src.helpers import swap_cmd_ctrl
 from src.rules.sublayers import build_sublayers
 from src.rules.hyper import build_hyper_base, build_double_shift_caps_lock
+from src.rules.firefox import build_firefox_cmd_escape_rule
 from src.rules.pycharm import build_pycharm_rules, build_pycharm_cmd_q_rule
 from src.rules.linx import (
     build_volume_brightness_rule,
@@ -104,6 +105,7 @@ def _macx_rules() -> list[dict]:
     return [
         build_globe_control_swap_rule(MARKER),
         build_pycharm_cmd_q_rule(MARKER),
+        build_firefox_cmd_escape_rule(MARKER),
         build_volume_brightness_rule(MARKER),
         build_workspace_switch_rule(MARKER),
         build_home_end_rule(MARKER),

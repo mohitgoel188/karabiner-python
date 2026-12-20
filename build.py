@@ -34,9 +34,13 @@ OPTIMUS_DEVICE = [
     }
 ]
 
-KARABINER_CLI = Path(
-    "/Library/Application Support/org.pqrs/Karabiner-Elements/bin/karabiner_cli"
+# Karabiner-Elements 15+ ships the CLI inside the app bundle; older versions put it
+# under Application Support. Checking only the old path silently skipped the lint gate.
+_KARABINER_CLI_CANDIDATES = (
+    Path("/Applications/Karabiner-Elements.app/Contents/Helpers/karabiner_cli"),
+    Path("/Library/Application Support/org.pqrs/Karabiner-Elements/bin/karabiner_cli"),
 )
+KARABINER_CLI = next((p for p in _KARABINER_CLI_CANDIDATES if p.exists()), _KARABINER_CLI_CANDIDATES[0])
 
 
 def lint_rules(rules: list, label: str) -> bool:
